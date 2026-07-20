@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculadora de Massa • Pizza Lab Brasil</title>
+<title>Calculadora de Massa • 🧪🍕Pizza Lab Brasil</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif; min-height: 100vh; padding-bottom: 48px; }
+
 .header { background: #111; border-bottom: 3px solid #cc2200; padding: 20px 16px 14px; text-align: center; }
 .logo-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; }
 .flask { font-size: 32px; }
@@ -18,54 +19,93 @@ body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif;
 .bandeira .b { flex: 1; background: #fff; }
 .bandeira .r { flex: 1; background: #cc2200; }
 .header-sub { font-size: 10px; letter-spacing: 0.2em; color: #555; text-transform: uppercase; }
+
 .main { max-width: 600px; margin: 0 auto; padding: 24px 14px 0; }
 .calc-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.28em; color: #cc2200; text-transform: uppercase; text-align: center; margin-bottom: 5px; }
 .calc-title { font-size: 20px; font-weight: 800; color: #fff; text-align: center; letter-spacing: 0.04em; margin-bottom: 22px; }
+
 .card { background: #1e1e1e; border: 1px solid #2a2a2a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
 .card-head { background: #1a1a1a; border-bottom: 1px solid #2a2a2a; padding: 11px 16px; display: flex; align-items: center; gap: 8px; }
 .card-head-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #666; }
+
 .grid { display: grid; grid-template-columns: 1fr 1fr; }
 .ctrl { padding: 16px; border-right: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; }
 .ctrl:nth-child(even) { border-right: none; }
 .ctrl:nth-last-child(-n+2) { border-bottom: none; }
 .ctrl-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #555; margin-bottom: 8px; }
-.ctrl-val { font-size: 30px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 12px; }
+.ctrl-val { font-size: 30px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 4px; }
 .ctrl-val span { font-size: 14px; font-weight: 400; color: #666; }
+.ctrl-nota { font-size: 10px; color: #444; margin-bottom: 10px; min-height: 14px; line-height: 1.4; }
+
 .pills { display: flex; flex-wrap: wrap; gap: 5px; }
 .pill { padding: 6px 10px; background: #1a1a1a; border: 1px solid #333; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #777; cursor: pointer; text-transform: uppercase; transition: all 0.15s; }
 .pill.on { background: #cc2200; border-color: #cc2200; color: #fff; }
+
 .stepper { display: flex; align-items: center; }
-.step-btn { width: 38px; height: 38px; background: #1a1a1a; border: 1px solid #333; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 300; transition: background 0.15s; }
+.step-btn { width: 38px; height: 38px; background: #1a1a1a; border: 1px solid #333; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 300; }
 .step-btn:first-child { border-radius: 3px 0 0 3px; }
 .step-btn:last-child { border-radius: 0 3px 3px 0; }
 .step-btn:active { background: #cc2200; border-color: #cc2200; }
 .step-count { font-size: 20px; font-weight: 800; color: #fff; width: 48px; height: 38px; display: flex; align-items: center; justify-content: center; background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; }
-.res-head { background: #1a1a1a; border-bottom: 2px solid #cc2200; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+
+.res-head { background: #1a1a1a; border-bottom: 2px solid #cc2200; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; }
 .res-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #777; }
 .res-head-sub { font-size: 11px; color: #444; }
+
 .tbl-head { display: flex; justify-content: space-between; padding: 8px 16px; background: #1a1a1a; border-bottom: 1px solid #222; }
 .tbl-head span { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #444; }
-.ing-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid #1e1e1e; }
+
+.ing-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid #222; }
 .ing-nome { font-size: 13px; color: #777; }
-.ing-val { font-size: 22px; font-weight: 800; color: #fff; }
-.ing-val span { font-size: 12px; font-weight: 400; color: #444; margin-left: 2px; }
+.ing-val { font-size: 20px; font-weight: 800; color: #fff; text-align: right; }
+.ing-val span { font-size: 11px; font-weight: 400; color: #444; margin-left: 2px; }
+.ing-sub { font-size: 10px; color: #444; text-align: right; margin-top: 1px; }
+
 .total-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(204,34,0,0.08); border-top: 1px solid rgba(204,34,0,0.25); }
 .total-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ccc; }
 .total-val { font-size: 26px; font-weight: 800; color: #cc2200; }
 .total-val span { font-size: 13px; font-weight: 400; color: #555; margin-left: 2px; }
+
 .alt-box { background: #1a1a1a; border-top: 1px solid #2a2a2a; padding: 14px 16px; }
 .alt-title { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #444; margin-bottom: 8px; }
 .alt-item { font-size: 12px; color: #555; padding: 3px 0; display: flex; gap: 8px; }
 .alt-item::before { content: '→'; color: #cc2200; flex-shrink: 0; }
-.dica { background: #1e1e1e; border: 1px solid #2a2a2a; border-left: 3px solid #1e7a1e; border-radius: 4px; padding: 14px 16px; font-size: 13px; color: #888; line-height: 1.65; }
+
+.dica { background: #1e1e1e; border: 1px solid #2a2a2a; border-left: 3px solid #1e7a1e; border-radius: 4px; padding: 14px 16px; font-size: 13px; color: #888; line-height: 1.65; margin-bottom: 14px; }
 .dica strong { color: #fff; }
-.footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #1a1a1a; }
+
+.jornada-head { background: #1a1a1a; border-bottom: 2px solid #1e7a1e; padding: 12px 16px; }
+.jornada-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #777; }
+.jornada-head-sub { font-size: 12px; color: #444; margin-top: 3px; }
+
+.step-item { display: flex; gap: 14px; padding: 16px; border-bottom: 1px solid #222; align-items: flex-start; }
+.step-item:last-child { border-bottom: none; }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: #cc2200; color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-body { flex: 1; }
+.step-quando { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #cc2200; margin-bottom: 3px; }
+.step-titulo { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 5px; }
+.step-desc { font-size: 12px; color: #666; line-height: 1.6; }
+
+.social-head { background: #1a1a1a; border-bottom: 2px solid #cc2200; padding: 12px 16px; }
+.social-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #777; }
+.social-link { display: flex; align-items: center; gap: 14px; padding: 16px; border-bottom: 1px solid #222; text-decoration: none; }
+.social-link:last-child { border-bottom: none; }
+.social-link:active { background: rgba(255,255,255,0.03); }
+.social-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.social-icon.yt { background: #cc2200; }
+.social-icon.tt { background: #111; border: 1px solid #333; }
+.social-nome { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.social-handle { font-size: 12px; color: #555; }
+.social-arrow { color: #333; font-size: 18px; margin-left: auto; }
+
+.footer { text-align: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid #1a1a1a; }
 .footer-logo { font-size: 15px; font-weight: 800; color: #333; letter-spacing: 0.1em; }
 .footer-logo span { color: #1e7a1e; }
 .footer-tag { font-size: 11px; color: #333; font-style: italic; margin-top: 4px; }
 </style>
 </head>
 <body>
+
 <div class="header">
   <div class="logo-row">
     <div class="flask">🧪</div>
@@ -77,116 +117,260 @@ body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif;
   <div class="bandeira"><div class="v"></div><div class="b"></div><div class="r"></div></div>
   <div class="header-sub">Testes · Fermentação · Técnica · Evolução</div>
 </div>
+
 <div class="main">
   <div class="calc-eyebrow">Ferramenta</div>
   <div class="calc-title">CALCULADORA DE MASSA NAPOLITANA</div>
+
   <div class="card">
     <div class="card-head"><span>⚙️</span><span class="card-head-label">Parâmetros</span></div>
     <div class="grid">
+
       <div class="ctrl">
         <div class="ctrl-label">Tamanho da Pizza</div>
         <div class="ctrl-val" id="v-tam">30 <span>cm</span></div>
+        <div class="ctrl-nota" id="nota-tam">Padrão ouro da tradição napolitana</div>
         <div class="pills">
-          <div class="pill" onclick="set('tam',26,this)">26 cm</div>
-          <div class="pill on" onclick="set('tam',30,this)">30 cm</div>
-          <div class="pill" onclick="set('tam',33,this)">33 cm</div>
+          <div class="pill" onclick="sel('tam',26,this)">26</div>
+          <div class="pill" onclick="sel('tam',29,this)">29</div>
+          <div class="pill on" onclick="sel('tam',30,this)">30</div>
+          <div class="pill" onclick="sel('tam',33,this)">33</div>
+          <div class="pill" onclick="sel('tam',36,this)">36</div>
         </div>
       </div>
+
       <div class="ctrl">
         <div class="ctrl-label">Dias de Fermentação</div>
         <div class="ctrl-val" id="v-ferm">1 <span>dia</span></div>
+        <div class="ctrl-nota">&nbsp;</div>
         <div class="pills">
-          <div class="pill on" onclick="set('ferm',1,this)">1 dia</div>
-          <div class="pill" onclick="set('ferm',2,this)">2 dias</div>
-          <div class="pill" onclick="set('ferm',3,this)">3 dias</div>
+          <div class="pill on" onclick="sel('ferm',1,this)">1 dia</div>
+          <div class="pill" onclick="sel('ferm',2,this)">2 dias</div>
+          <div class="pill" onclick="sel('ferm',3,this)">3 dias</div>
         </div>
       </div>
+
       <div class="ctrl">
         <div class="ctrl-label">Quantidade de Pizzas</div>
         <div class="ctrl-val" id="v-qtd">1 <span>pizza</span></div>
+        <div class="ctrl-nota">&nbsp;</div>
         <div class="stepper">
           <button class="step-btn" onclick="adj(-1)">−</button>
           <div class="step-count" id="sc">1</div>
           <button class="step-btn" onclick="adj(1)">+</button>
         </div>
       </div>
+
       <div class="ctrl">
         <div class="ctrl-label">Hidratação</div>
         <div class="ctrl-val" id="v-hid">65 <span>%</span></div>
+        <div class="ctrl-nota">&nbsp;</div>
         <div class="pills">
-          <div class="pill" onclick="set('hid',62,this)">62%</div>
-          <div class="pill on" onclick="set('hid',65,this)">65%</div>
-          <div class="pill" onclick="set('hid',68,this)">68%</div>
-          <div class="pill" onclick="set('hid',70,this)">70%</div>
+          <div class="pill" onclick="sel('hid',60,this)">60%</div>
+          <div class="pill" onclick="sel('hid',62,this)">62%</div>
+          <div class="pill on" onclick="sel('hid',65,this)">65%</div>
+          <div class="pill" onclick="sel('hid',68,this)">68%</div>
+          <div class="pill" onclick="sel('hid',70,this)">70%</div>
         </div>
       </div>
+
     </div>
   </div>
+
+  <!-- RESULTADO -->
   <div class="card">
     <div class="res-head">
       <span class="res-head-title">Ingredientes</span>
       <span class="res-head-sub" id="res-sub">por bola de massa</span>
     </div>
-    <div class="tbl-head"><span>Ingrediente</span><span>Quantidade</span></div>
+    <div class="tbl-head">
+      <span>Ingrediente</span>
+      <span id="tbl-col">Quantidade</span>
+    </div>
     <div id="ing-lista"></div>
     <div class="total-row">
-      <span class="total-label">Total de Massa</span>
+      <div>
+        <div class="total-label">Total de Massa</div>
+        <div id="total-sub" style="font-size:10px;color:#444;margin-top:2px;"></div>
+      </div>
       <span class="total-val" id="total-val">—<span> g</span></span>
     </div>
     <div class="alt-box">
-      <div class="alt-title">Alternativas de Farinha</div>
-      <div class="alt-item">Farinha 00 italiana → qualquer marca de farinha 00 funciona</div>
-      <div class="alt-item">Farinha nacional → use com mínimo 11g de proteína por 100g</div>
+      <div class="alt-title">Sobre a Farinha</div>
+      <div class="alt-item">Farinha 00 italiana → qualquer marca de farinha 00 funciona bem</div>
+      <div class="alt-item">Farinha nacional → <strong style="color:#bbb">Venturelli Puríssima</strong> é uma ótima opção para pizza napolitana (mín. 11g de proteína por 100g)</div>
     </div>
   </div>
+
   <div class="dica" id="dica"></div>
+
+  <!-- JORNADA -->
+  <div class="card">
+    <div class="jornada-head">
+      <div class="jornada-head-title">🍕 Jornada da Massa</div>
+      <div class="jornada-head-sub">Passo a passo para a pizza perfeita</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-quando">À noite · o começo</div>
+        <div class="step-titulo">🥣 Misturar a massa</div>
+        <div class="step-desc">À noite, misture todos os ingredientes. Dissolva o sal na água antes de adicionar a farinha. Menos água é mais fácil de lidar — 60–65% é ideal para começar.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-quando">Durante a noite · fermentar</div>
+        <div class="step-titulo">🌙 Fermentação</div>
+        <div class="step-desc">Cubra a massa e deixe fermentar. Na geladeira o frio desacelera a fermentação e desenvolve mais sabor. Em temperatura ambiente, 8–12h já bastam.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-quando">De manhã · a checagem dos 50%</div>
+        <div class="step-titulo">📈 Conferir o crescimento</div>
+        <div class="step-desc">A massa cresceu cerca de 50% em volume? Se sim, está quase pronta. Se ainda não, aguarde mais um pouco em temperatura ambiente.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-quando">Cerca de 3 horas antes</div>
+        <div class="step-titulo">👐 Bolear as bolas de massa</div>
+        <div class="step-desc">Divida e modele as bolas com firmeza. Cubra e deixe descansar em temperatura ambiente por 2–3h antes de abrir. Esse descanso é essencial para a massa relaxar e não rasgar.</div>
+      </div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-quando">Hora do show</div>
+        <div class="step-titulo">🔥 Abrir e assar</div>
+        <div class="step-desc">Abra a massa com as mãos — nunca use rolo. Use semolina na superfície. Asse no forno mais quente possível: 250°C no doméstico (pedra ou aço refratário), 450–500°C no forno a lenha.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REDES -->
+  <div class="card">
+    <div class="social-head">
+      <div class="social-head-title">📲 Siga o Pizza Lab Brasil</div>
+    </div>
+    <a class="social-link" href="https://www.youtube.com/@pizzalabbrasil" target="_blank">
+      <div class="social-icon yt">▶</div>
+      <div>
+        <div class="social-nome">YouTube</div>
+        <div class="social-handle">@pizzalabbrasil</div>
+      </div>
+      <div class="social-arrow">›</div>
+    </a>
+    <a class="social-link" href="https://www.tiktok.com/@pizzalabbrasil" target="_blank">
+      <div class="social-icon tt">♪</div>
+      <div>
+        <div class="social-nome">TikTok</div>
+        <div class="social-handle">@pizzalabbrasil</div>
+      </div>
+      <div class="social-arrow">›</div>
+    </a>
+  </div>
+
   <div class="footer">
     <div class="footer-logo">PIZZA <span>LAB</span> BRASIL</div>
     <div class="footer-tag">A busca pela pizza perfeita é um processo.</div>
   </div>
 </div>
+
 <script>
 var p = { tam: 30, ferm: 1, qtd: 1, hid: 65 };
-var PESO = { 26: 220, 30: 260, 33: 290 };
+
+// Peso da bola por tamanho (gramas)
+var CONFIG = {
+  26: { peso: 185, nota: 'Massa leve, menor que o padrão clássico' },
+  29: { peso: 235, nota: 'Tamanho individual mais comum nas pizzarias' },
+  30: { peso: 250, nota: 'Padrão ouro da tradição napolitana' },
+  33: { peso: 300, nota: 'Tamanho intermediário, acima do padrão AVPN' },
+  36: { peso: 355, nota: 'Tamanho grande, fora do padrão individual AVPN' },
+};
+
 var FPERC = { 1: 0.30, 2: 0.15, 3: 0.08 };
-function set(campo, val, el) {
+
+function sel(campo, val, el) {
   p[campo] = val;
-  var grupo = el.parentNode.querySelectorAll('.pill');
-  grupo.forEach(function(x){ x.classList.remove('on'); });
+  el.parentNode.querySelectorAll('.pill').forEach(function(x){ x.classList.remove('on'); });
   el.classList.add('on');
   calc();
 }
+
 function adj(d) {
   p.qtd = Math.max(1, Math.min(20, p.qtd + d));
   calc();
 }
+
 function calc() {
-  var peso = PESO[p.tam] || 260;
+  var cfg = CONFIG[p.tam] || CONFIG[30];
+  var peso = cfg.peso;
   var fp = FPERC[p.ferm] || 0.15;
   var fator = 1 + p.hid/100 + 2.8/100 + fp/100;
-  var far = Math.round(peso / fator);
-  var agu = Math.round(far * p.hid / 100);
-  var sal = Math.round(far * 2.8 / 100 * 10) / 10;
-  var fer = Math.round(far * fp / 100 * 100) / 100;
-  var tot = Math.round(far + agu + sal + fer);
+
+  // Por bola
+  var far1 = Math.round(peso / fator);
+  var agu1 = Math.round(far1 * p.hid / 100);
+  var sal1 = Math.round(far1 * 2.8 / 100 * 10) / 10;
+  var fer1 = Math.round(far1 * fp / 100 * 100) / 100;
+  var tot1 = Math.round(far1 + agu1 + sal1 + fer1);
+
+  // Total geral
+  var qtd = p.qtd;
+  var farT = far1 * qtd;
+  var aguT = agu1 * qtd;
+  var salT = Math.round(sal1 * qtd * 10) / 10;
+  var ferT = Math.round(fer1 * qtd * 100) / 100;
+  var totT = tot1 * qtd;
+
+  // Labels
   document.getElementById('v-tam').innerHTML = p.tam + ' <span>cm</span>';
+  document.getElementById('nota-tam').textContent = cfg.nota;
   document.getElementById('v-ferm').innerHTML = p.ferm + ' <span>' + (p.ferm===1?'dia':'dias') + '</span>';
-  document.getElementById('v-qtd').innerHTML = p.qtd + ' <span>' + (p.qtd===1?'pizza':'pizzas') + '</span>';
+  document.getElementById('v-qtd').innerHTML = qtd + ' <span>' + (qtd===1?'pizza':'pizzas') + '</span>';
   document.getElementById('v-hid').innerHTML = p.hid + ' <span>%</span>';
-  document.getElementById('sc').textContent = p.qtd;
-  document.getElementById('res-sub').textContent = p.qtd === 1 ? 'por bola de massa' : 'por bola · ' + p.qtd + ' bolas = ' + (tot*p.qtd) + ' g total';
-  document.getElementById('total-val').innerHTML = tot + '<span> g</span>';
-  var ings = [['Farinha 00', far],['Água', agu],['Sal', sal],['Fermento biológico seco', fer]];
+  document.getElementById('sc').textContent = qtd;
+
+  var multiPizza = qtd > 1;
+  document.getElementById('res-sub').textContent = multiPizza
+    ? qtd + ' bolas · ' + tot1 + ' g cada'
+    : 'por bola de massa · ' + peso + ' g alvo';
+  document.getElementById('tbl-col').textContent = multiPizza ? 'Por bola / Total' : 'Quantidade';
+
+  var ings = [
+    { nome: 'Farinha 00', bola: far1, total: farT },
+    { nome: 'Água',       bola: agu1, total: aguT },
+    { nome: 'Sal',        bola: sal1, total: salT },
+    { nome: 'Fermento biológico seco', bola: fer1, total: ferT },
+  ];
+
   document.getElementById('ing-lista').innerHTML = ings.map(function(i){
-    return '<div class="ing-row"><span class="ing-nome">'+i[0]+'</span><span class="ing-val">'+i[1]+'<span> g</span></span></div>';
+    var valStr = multiPizza
+      ? '<div class="ing-val">' + i.bola + '<span> g</span></div><div class="ing-sub">Total: ' + i.total + ' g</div>'
+      : '<div class="ing-val">' + i.bola + '<span> g</span></div>';
+    return '<div class="ing-row"><span class="ing-nome">' + i.nome + '</span><div style="text-align:right">' + valStr + '</div></div>';
   }).join('');
+
+  document.getElementById('total-val').innerHTML = multiPizza
+    ? totT + '<span> g</span>'
+    : tot1 + '<span> g</span>';
+  document.getElementById('total-sub').textContent = multiPizza
+    ? tot1 + ' g por bola × ' + qtd + ' bolas'
+    : 'bola de ' + p.tam + ' cm';
+
   var dicas = {
-    1: 'Use <strong>'+fer+'g de fermento</strong>. Descanse 2h em temperatura ambiente, depois geladeira por 18–20h. Retire 2h antes de abrir.',
-    2: 'Use <strong>'+fer+'g de fermento</strong>. Leve direto à geladeira após modelar as bolas. Retire 2–3h antes de usar.',
-    3: 'Use apenas <strong>'+fer+'g de fermento</strong>. Máximo sabor e digestibilidade — a massa desenvolve complexidade aromática única.'
+    1: 'Use <strong>' + ferT + ' g de fermento</strong> no total (' + fer1 + ' g/bola). Misture à noite, descanse 2h em temperatura ambiente, depois geladeira por 18–20h. Retire 2h antes de abrir.',
+    2: 'Use <strong>' + ferT + ' g de fermento</strong> no total (' + fer1 + ' g/bola). Leve direto à geladeira após misturar. Retire 2–3h antes de usar.',
+    3: 'Use apenas <strong>' + ferT + ' g de fermento</strong> no total (' + fer1 + ' g/bola). Fermentação longa = sabor máximo e melhor digestibilidade.'
   };
-  document.getElementById('dica').innerHTML = '<strong>Fermentação de '+p.ferm+' '+(p.ferm===1?'dia':'dias')+':</strong> ' + dicas[p.ferm];
+  document.getElementById('dica').innerHTML = '<strong>Fermentação de ' + p.ferm + ' ' + (p.ferm===1?'dia':'dias') + ':</strong> ' + dicas[p.ferm];
 }
+
 calc();
 </script>
 </body>
