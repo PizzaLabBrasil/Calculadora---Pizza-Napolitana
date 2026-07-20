@@ -6,102 +6,103 @@
 <title>Calculadora de Massa • 🧪🍕Pizza Lab Brasil</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif; min-height: 100vh; padding-bottom: 48px; }
+body { background: #f0f0f0; color: #1a1a1a; font-family: -apple-system, sans-serif; min-height: 100vh; padding-bottom: 48px; }
 
-.header { background: #111; border-bottom: 3px solid #cc2200; padding: 20px 16px 14px; text-align: center; }
+.header { background: #1a1a1a; border-bottom: 3px solid #cc2200; padding: 20px 16px 14px; text-align: center; }
 .logo-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 6px; }
 .flask { font-size: 32px; }
 .logo-pizza { font-size: 26px; font-weight: 800; color: #fff; letter-spacing: 0.04em; line-height: 1; }
 .logo-lab { color: #1e7a1e; }
-.logo-brasil { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: #555; text-transform: uppercase; }
+.logo-brasil { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; color: #888; text-transform: uppercase; }
 .bandeira { display: flex; height: 3px; width: 180px; margin: 8px auto 10px; border-radius: 2px; overflow: hidden; }
 .bandeira .v { flex: 1; background: #1e7a1e; }
 .bandeira .b { flex: 1; background: #fff; }
 .bandeira .r { flex: 1; background: #cc2200; }
-.header-sub { font-size: 10px; letter-spacing: 0.2em; color: #555; text-transform: uppercase; }
+.header-sub { font-size: 10px; letter-spacing: 0.2em; color: #666; text-transform: uppercase; }
 
 .main { max-width: 600px; margin: 0 auto; padding: 24px 14px 0; }
 .calc-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.28em; color: #cc2200; text-transform: uppercase; text-align: center; margin-bottom: 5px; }
-.calc-title { font-size: 20px; font-weight: 800; color: #fff; text-align: center; letter-spacing: 0.04em; margin-bottom: 22px; }
+.calc-title { font-size: 20px; font-weight: 800; color: #1a1a1a; text-align: center; letter-spacing: 0.04em; margin-bottom: 22px; }
 
-.card { background: #1e1e1e; border: 1px solid #2a2a2a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
-.card-head { background: #1a1a1a; border-bottom: 1px solid #2a2a2a; padding: 11px 16px; display: flex; align-items: center; gap: 8px; }
-.card-head-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #666; }
+.card { background: #fff; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+.card-head { background: #f5f5f5; border-bottom: 1px solid #ddd; padding: 11px 16px; display: flex; align-items: center; gap: 8px; }
+.card-head-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #888; }
 
 .grid { display: grid; grid-template-columns: 1fr 1fr; }
-.ctrl { padding: 16px; border-right: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a; }
+.ctrl { padding: 16px; border-right: 1px solid #eee; border-bottom: 1px solid #eee; background: #fff; }
 .ctrl:nth-child(even) { border-right: none; }
 .ctrl:nth-last-child(-n+2) { border-bottom: none; }
-.ctrl-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #555; margin-bottom: 8px; }
-.ctrl-val { font-size: 30px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 4px; }
-.ctrl-val span { font-size: 14px; font-weight: 400; color: #666; }
-.ctrl-nota { font-size: 10px; color: #444; margin-bottom: 10px; min-height: 14px; line-height: 1.4; }
+.ctrl-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #999; margin-bottom: 8px; }
+.ctrl-val { font-size: 30px; font-weight: 800; color: #1a1a1a; line-height: 1; margin-bottom: 4px; }
+.ctrl-val span { font-size: 14px; font-weight: 400; color: #999; }
+.ctrl-nota { font-size: 10px; color: #aaa; margin-bottom: 10px; min-height: 14px; line-height: 1.4; }
 
 .pills { display: flex; flex-wrap: wrap; gap: 5px; }
-.pill { padding: 6px 10px; background: #1a1a1a; border: 1px solid #333; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #777; cursor: pointer; text-transform: uppercase; transition: all 0.15s; }
+.pill { padding: 6px 10px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 3px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #999; cursor: pointer; text-transform: uppercase; transition: all 0.15s; }
 .pill.on { background: #cc2200; border-color: #cc2200; color: #fff; }
 
 .stepper { display: flex; align-items: center; }
-.step-btn { width: 38px; height: 38px; background: #1a1a1a; border: 1px solid #333; color: #fff; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 300; }
+.step-btn { width: 38px; height: 38px; background: #f5f5f5; border: 1px solid #ddd; color: #1a1a1a; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 300; }
 .step-btn:first-child { border-radius: 3px 0 0 3px; }
 .step-btn:last-child { border-radius: 0 3px 3px 0; }
-.step-btn:active { background: #cc2200; border-color: #cc2200; }
-.step-count { font-size: 20px; font-weight: 800; color: #fff; width: 48px; height: 38px; display: flex; align-items: center; justify-content: center; background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; }
+.step-btn:active { background: #cc2200; border-color: #cc2200; color: #fff; }
+.step-count { font-size: 20px; font-weight: 800; color: #1a1a1a; width: 48px; height: 38px; display: flex; align-items: center; justify-content: center; background: #f5f5f5; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
 
-.res-head { background: #1a1a1a; border-bottom: 2px solid #cc2200; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; }
-.res-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #777; }
-.res-head-sub { font-size: 11px; color: #444; }
+.res-head { background: #f5f5f5; border-bottom: 2px solid #cc2200; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; }
+.res-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #888; }
+.res-head-sub { font-size: 11px; color: #aaa; }
 
-.tbl-head { display: flex; justify-content: space-between; padding: 8px 16px; background: #1a1a1a; border-bottom: 1px solid #222; }
-.tbl-head span { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #444; }
+.tbl-head { display: flex; justify-content: space-between; padding: 8px 16px; background: #f5f5f5; border-bottom: 1px solid #eee; }
+.tbl-head span { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #aaa; }
 
-.ing-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid #222; }
-.ing-nome { font-size: 13px; color: #777; }
-.ing-val { font-size: 20px; font-weight: 800; color: #fff; text-align: right; }
-.ing-val span { font-size: 11px; font-weight: 400; color: #444; margin-left: 2px; }
-.ing-sub { font-size: 10px; color: #444; text-align: right; margin-top: 1px; }
+.ing-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; border-bottom: 1px solid #f0f0f0; }
+.ing-nome { font-size: 13px; color: #888; }
+.ing-val { font-size: 22px; font-weight: 800; color: #1a1a1a; }
+.ing-val span { font-size: 11px; font-weight: 400; color: #aaa; margin-left: 2px; }
+.ing-sub { font-size: 10px; color: #bbb; text-align: right; margin-top: 1px; }
 
-.total-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(204,34,0,0.08); border-top: 1px solid rgba(204,34,0,0.25); }
-.total-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ccc; }
+.total-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(204,34,0,0.05); border-top: 1px solid rgba(204,34,0,0.15); }
+.total-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #555; }
+.total-sub-label { font-size: 10px; color: #bbb; margin-top: 2px; }
 .total-val { font-size: 26px; font-weight: 800; color: #cc2200; }
-.total-val span { font-size: 13px; font-weight: 400; color: #555; margin-left: 2px; }
+.total-val span { font-size: 13px; font-weight: 400; color: #aaa; margin-left: 2px; }
 
-.alt-box { background: #1a1a1a; border-top: 1px solid #2a2a2a; padding: 14px 16px; }
-.alt-title { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #444; margin-bottom: 8px; }
-.alt-item { font-size: 12px; color: #555; padding: 3px 0; display: flex; gap: 8px; }
+.alt-box { background: #f9f9f9; border-top: 1px solid #eee; padding: 14px 16px; }
+.alt-title { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #aaa; margin-bottom: 8px; }
+.alt-item { font-size: 12px; color: #888; padding: 3px 0; display: flex; gap: 8px; }
 .alt-item::before { content: '→'; color: #cc2200; flex-shrink: 0; }
 
-.dica { background: #1e1e1e; border: 1px solid #2a2a2a; border-left: 3px solid #1e7a1e; border-radius: 4px; padding: 14px 16px; font-size: 13px; color: #888; line-height: 1.65; margin-bottom: 14px; }
-.dica strong { color: #fff; }
+.dica { background: #fff; border: 1px solid #ddd; border-left: 3px solid #1e7a1e; border-radius: 4px; padding: 14px 16px; font-size: 13px; color: #666; line-height: 1.65; margin-bottom: 14px; }
+.dica strong { color: #1a1a1a; }
 
-.jornada-head { background: #1a1a1a; border-bottom: 2px solid #1e7a1e; padding: 12px 16px; }
-.jornada-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #777; }
-.jornada-head-sub { font-size: 12px; color: #444; margin-top: 3px; }
+.jornada-head { background: #f5f5f5; border-bottom: 2px solid #1e7a1e; padding: 12px 16px; }
+.jornada-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #888; }
+.jornada-head-sub { font-size: 12px; color: #aaa; margin-top: 3px; }
 
-.step-item { display: flex; gap: 14px; padding: 16px; border-bottom: 1px solid #222; align-items: flex-start; }
+.step-item { display: flex; gap: 14px; padding: 16px; border-bottom: 1px solid #f0f0f0; align-items: flex-start; }
 .step-item:last-child { border-bottom: none; }
 .step-num { width: 32px; height: 32px; border-radius: 50%; background: #cc2200; color: #fff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
 .step-body { flex: 1; }
 .step-quando { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #cc2200; margin-bottom: 3px; }
-.step-titulo { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 5px; }
-.step-desc { font-size: 12px; color: #666; line-height: 1.6; }
+.step-titulo { font-size: 15px; font-weight: 800; color: #1a1a1a; margin-bottom: 5px; }
+.step-desc { font-size: 12px; color: #888; line-height: 1.6; }
 
-.social-head { background: #1a1a1a; border-bottom: 2px solid #cc2200; padding: 12px 16px; }
-.social-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #777; }
-.social-link { display: flex; align-items: center; gap: 14px; padding: 16px; border-bottom: 1px solid #222; text-decoration: none; }
+.social-head { background: #f5f5f5; border-bottom: 2px solid #cc2200; padding: 12px 16px; }
+.social-head-title { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #888; }
+.social-link { display: flex; align-items: center; gap: 14px; padding: 16px; border-bottom: 1px solid #f0f0f0; text-decoration: none; }
 .social-link:last-child { border-bottom: none; }
-.social-link:active { background: rgba(255,255,255,0.03); }
+.social-link:active { background: #fafafa; }
 .social-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-.social-icon.yt { background: #cc2200; }
-.social-icon.tt { background: #111; border: 1px solid #333; }
-.social-nome { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
-.social-handle { font-size: 12px; color: #555; }
-.social-arrow { color: #333; font-size: 18px; margin-left: auto; }
+.social-icon.yt { background: #cc2200; color: #fff; }
+.social-icon.tt { background: #1a1a1a; color: #fff; }
+.social-nome { font-size: 14px; font-weight: 700; color: #1a1a1a; margin-bottom: 2px; }
+.social-handle { font-size: 12px; color: #aaa; }
+.social-arrow { color: #ccc; font-size: 18px; margin-left: auto; }
 
-.footer { text-align: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid #1a1a1a; }
-.footer-logo { font-size: 15px; font-weight: 800; color: #333; letter-spacing: 0.1em; }
+.footer { text-align: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid #ddd; }
+.footer-logo { font-size: 15px; font-weight: 800; color: #bbb; letter-spacing: 0.1em; }
 .footer-logo span { color: #1e7a1e; }
-.footer-tag { font-size: 11px; color: #333; font-style: italic; margin-top: 4px; }
+.footer-tag { font-size: 11px; color: #bbb; font-style: italic; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -177,7 +178,6 @@ body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif;
     </div>
   </div>
 
-  <!-- RESULTADO -->
   <div class="card">
     <div class="res-head">
       <span class="res-head-title">Ingredientes</span>
@@ -191,20 +191,19 @@ body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif;
     <div class="total-row">
       <div>
         <div class="total-label">Total de Massa</div>
-        <div id="total-sub" style="font-size:10px;color:#444;margin-top:2px;"></div>
+        <div class="total-sub-label" id="total-sub"></div>
       </div>
       <span class="total-val" id="total-val">—<span> g</span></span>
     </div>
     <div class="alt-box">
       <div class="alt-title">Sobre a Farinha</div>
       <div class="alt-item">Farinha 00 italiana → qualquer marca de farinha 00 funciona bem</div>
-      <div class="alt-item">Farinha nacional → <strong style="color:#bbb">Venturelli Puríssima</strong> é uma ótima opção para pizza napolitana (mín. 11g de proteína por 100g)</div>
+      <div class="alt-item">Farinha nacional → <strong style="color:#555">Venturelli</strong> é uma ótima opção para pizza napolitana (mín. 11g de proteína por 100g)</div>
     </div>
   </div>
 
   <div class="dica" id="dica"></div>
 
-  <!-- JORNADA -->
   <div class="card">
     <div class="jornada-head">
       <div class="jornada-head-title">🍕 Jornada da Massa</div>
@@ -252,7 +251,6 @@ body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif;
     </div>
   </div>
 
-  <!-- REDES -->
   <div class="card">
     <div class="social-head">
       <div class="social-head-title">📲 Siga o Pizza Lab Brasil</div>
@@ -283,8 +281,6 @@ body { background: #0a0a0a; color: #fff; font-family: -apple-system, sans-serif;
 
 <script>
 var p = { tam: 30, ferm: 1, qtd: 1, hid: 65 };
-
-// Peso da bola por tamanho (gramas)
 var CONFIG = {
   26: { peso: 185, nota: 'Massa leve, menor que o padrão clássico' },
   29: { peso: 235, nota: 'Tamanho individual mais comum nas pizzarias' },
@@ -292,7 +288,6 @@ var CONFIG = {
   33: { peso: 300, nota: 'Tamanho intermediário, acima do padrão AVPN' },
   36: { peso: 355, nota: 'Tamanho grande, fora do padrão individual AVPN' },
 };
-
 var FPERC = { 1: 0.30, 2: 0.15, 3: 0.08 };
 
 function sel(campo, val, el) {
@@ -301,46 +296,38 @@ function sel(campo, val, el) {
   el.classList.add('on');
   calc();
 }
-
 function adj(d) {
   p.qtd = Math.max(1, Math.min(20, p.qtd + d));
   calc();
 }
-
 function calc() {
   var cfg = CONFIG[p.tam] || CONFIG[30];
   var peso = cfg.peso;
   var fp = FPERC[p.ferm] || 0.15;
   var fator = 1 + p.hid/100 + 2.8/100 + fp/100;
-
-  // Por bola
   var far1 = Math.round(peso / fator);
   var agu1 = Math.round(far1 * p.hid / 100);
   var sal1 = Math.round(far1 * 2.8 / 100 * 10) / 10;
   var fer1 = Math.round(far1 * fp / 100 * 100) / 100;
   var tot1 = Math.round(far1 + agu1 + sal1 + fer1);
-
-  // Total geral
   var qtd = p.qtd;
   var farT = far1 * qtd;
   var aguT = agu1 * qtd;
   var salT = Math.round(sal1 * qtd * 10) / 10;
   var ferT = Math.round(fer1 * qtd * 100) / 100;
   var totT = tot1 * qtd;
+  var multi = qtd > 1;
 
-  // Labels
   document.getElementById('v-tam').innerHTML = p.tam + ' <span>cm</span>';
   document.getElementById('nota-tam').textContent = cfg.nota;
   document.getElementById('v-ferm').innerHTML = p.ferm + ' <span>' + (p.ferm===1?'dia':'dias') + '</span>';
   document.getElementById('v-qtd').innerHTML = qtd + ' <span>' + (qtd===1?'pizza':'pizzas') + '</span>';
   document.getElementById('v-hid').innerHTML = p.hid + ' <span>%</span>';
   document.getElementById('sc').textContent = qtd;
-
-  var multiPizza = qtd > 1;
-  document.getElementById('res-sub').textContent = multiPizza
+  document.getElementById('res-sub').textContent = multi
     ? qtd + ' bolas · ' + tot1 + ' g cada'
     : 'por bola de massa · ' + peso + ' g alvo';
-  document.getElementById('tbl-col').textContent = multiPizza ? 'Por bola / Total' : 'Quantidade';
+  document.getElementById('tbl-col').textContent = multi ? 'Total / Por bola' : 'Quantidade';
 
   var ings = [
     { nome: 'Farinha 00', bola: far1, total: farT },
@@ -350,27 +337,29 @@ function calc() {
   ];
 
   document.getElementById('ing-lista').innerHTML = ings.map(function(i){
-    var valStr = multiPizza
-      ? '<div class="ing-val">' + i.bola + '<span> g</span></div><div class="ing-sub">Total: ' + i.total + ' g</div>'
-      : '<div class="ing-val">' + i.bola + '<span> g</span></div>';
-    return '<div class="ing-row"><span class="ing-nome">' + i.nome + '</span><div style="text-align:right">' + valStr + '</div></div>';
+    if (multi) {
+      return '<div class="ing-row"><span class="ing-nome">'+i.nome+'</span>'
+        +'<div style="text-align:right">'
+        +'<div class="ing-val">'+i.total+'<span> g</span></div>'
+        +'<div class="ing-sub">'+i.bola+' g por bola</div>'
+        +'</div></div>';
+    } else {
+      return '<div class="ing-row"><span class="ing-nome">'+i.nome+'</span>'
+        +'<div class="ing-val">'+i.bola+'<span> g</span></div></div>';
+    }
   }).join('');
 
-  document.getElementById('total-val').innerHTML = multiPizza
-    ? totT + '<span> g</span>'
-    : tot1 + '<span> g</span>';
-  document.getElementById('total-sub').textContent = multiPizza
-    ? tot1 + ' g por bola × ' + qtd + ' bolas'
-    : 'bola de ' + p.tam + ' cm';
+  // Total: quando multi, mostra total em destaque e por bola em segundo plano
+  document.getElementById('total-val').innerHTML = (multi ? totT : tot1) + '<span> g</span>';
+  document.getElementById('total-sub').textContent = multi ? tot1 + ' g por bola × ' + qtd : 'bola de ' + p.tam + ' cm';
 
   var dicas = {
-    1: 'Use <strong>' + ferT + ' g de fermento</strong> no total (' + fer1 + ' g/bola). Misture à noite, descanse 2h em temperatura ambiente, depois geladeira por 18–20h. Retire 2h antes de abrir.',
-    2: 'Use <strong>' + ferT + ' g de fermento</strong> no total (' + fer1 + ' g/bola). Leve direto à geladeira após misturar. Retire 2–3h antes de usar.',
-    3: 'Use apenas <strong>' + ferT + ' g de fermento</strong> no total (' + fer1 + ' g/bola). Fermentação longa = sabor máximo e melhor digestibilidade.'
+    1: 'Use <strong>'+(multi?ferT:fer1)+' g de fermento</strong>'+(multi?' no total ('+fer1+' g/bola)':'')+'. Misture à noite, descanse 2h em temperatura ambiente, depois geladeira por 18–20h. Retire 2h antes de abrir.',
+    2: 'Use <strong>'+(multi?ferT:fer1)+' g de fermento</strong>'+(multi?' no total ('+fer1+' g/bola)':'')+'. Leve direto à geladeira após misturar. Retire 2–3h antes de usar.',
+    3: 'Use apenas <strong>'+(multi?ferT:fer1)+' g de fermento</strong>'+(multi?' no total ('+fer1+' g/bola)':'')+'. Fermentação longa = sabor máximo e melhor digestibilidade.'
   };
-  document.getElementById('dica').innerHTML = '<strong>Fermentação de ' + p.ferm + ' ' + (p.ferm===1?'dia':'dias') + ':</strong> ' + dicas[p.ferm];
+  document.getElementById('dica').innerHTML = '<strong>Fermentação de '+p.ferm+' '+(p.ferm===1?'dia':'dias')+':</strong> '+dicas[p.ferm];
 }
-
 calc();
 </script>
 </body>
